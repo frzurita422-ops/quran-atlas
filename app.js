@@ -518,9 +518,18 @@
       btn.addEventListener("click", () => selectNode(pNode.id, true));
       breadcrumbTrail.appendChild(btn);
     });
+    breadcrumbTrail.scrollLeft = breadcrumbTrail.scrollWidth;
 
     const depth = depthMap.get(nodeId) || 0;
-    const depthNames = ["Overview", "Major Branch", "Sub-Concept", "Deep Dive", "Core Detail"];
+    const depthNames = [
+      "Overview",
+      "Major Branch",
+      "Sub-Concept",
+      "Deep Dive",
+      "Granular Study",
+      "Core Essence",
+      "Micro-Detail",
+    ];
     depthBadge.textContent = `Layer ${depth} · ${depthNames[depth] || "Deep Layer"}`;
 
     // Step-back button

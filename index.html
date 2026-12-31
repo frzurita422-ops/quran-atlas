@@ -31,10 +31,10 @@
         </div>
       </button>
 
-      <!-- Mode Switcher -->
+      <!-- Mode Switcher (Icon-Only for Compact Header) -->
       <div class="mode-switch" role="tablist" aria-label="Map View Mode">
-        <button class="mode-btn active" id="btnModeConstellation" role="tab" aria-selected="true" title="Zoom inside one concept at a time">
-          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
+        <button class="mode-btn active" id="btnModeConstellation" role="tab" aria-selected="true" aria-label="Dive-In View" title="Dive-In View (zoom inside one concept at a time)">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="10" cy="10" r="3" />
             <circle cx="4" cy="5" r="1.6" />
             <circle cx="16" cy="6" r="1.6" />
@@ -42,10 +42,9 @@
             <circle cx="5" cy="15" r="1.6" />
             <path d="M7.6 8.2 5.2 6.2M12.4 8.3 14.7 6.9M12.2 12 13.9 13.8M7.8 12 6.2 13.8" />
           </svg>
-          <span>Dive-In View</span>
         </button>
-        <button class="mode-btn" id="btnModeTree" role="tab" aria-selected="false" title="Pan and zoom the entire roadmap at once">
-          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
+        <button class="mode-btn" id="btnModeTree" role="tab" aria-selected="false" aria-label="Full Atlas Map" title="Full Atlas Map (pan and zoom the entire tree)">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="4" cy="10" r="2" />
             <circle cx="11" cy="5" r="2" />
             <circle cx="11" cy="15" r="2" />
@@ -54,7 +53,6 @@
             <circle cx="17" cy="15" r="1.5" />
             <path d="M6 10h2c1 0 1-5 1-5M6 10h2c1 0 1 5 1 5M13 5h2.5M13 15h2.5M13 5c1 0 1 5 2.5 5" />
           </svg>
-          <span>Full Atlas Map</span>
         </button>
       </div>
     </div>
