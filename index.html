@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Qur'an Atlas — Interactive Deep-Dive Roadmap</title>
+  <title>The Qur'an Atlas — Interactive Dependency Roadmap & Submaps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Background Geometric Pattern Layer -->
+  <!-- Subtle Geometric Pattern Layer -->
   <div class="bg-lattice" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
 
-  <!-- Top Navigation Header -->
+  <!-- Clean Single-Line Top Navigation Header -->
   <header class="topbar">
     <div class="topbar-left">
-      <button class="brand" id="btnHome" title="Return to The Qur'an (Root)">
-        <svg class="brand-star" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+      <button class="brand" id="btnHome" title="Return to Master Atlas (All Branches)">
+        <svg class="brand-star" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="1.6">
             <rect x="9" y="9" width="22" height="22" rx="2" />
             <rect x="9" y="9" width="22" height="22" rx="2" transform="rotate(45 20 20)" />
@@ -27,37 +27,28 @@
         </svg>
         <div class="brand-text">
           <span class="brand-title">The Qur'an Atlas</span>
-          <span class="brand-sub">Interactive Deep-Dive Roadmap</span>
+          <span class="brand-sub">Dependency Map & Submaps</span>
         </div>
       </button>
 
-      <!-- Mode Switcher (Icon-Only for Compact Header) -->
-      <div class="mode-switch" role="tablist" aria-label="Map View Mode">
-        <button class="mode-btn active" id="btnModeConstellation" role="tab" aria-selected="true" aria-label="Dive-In View" title="Dive-In View (zoom inside one concept at a time)">
-          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="10" cy="10" r="3" />
-            <circle cx="4" cy="5" r="1.6" />
-            <circle cx="16" cy="6" r="1.6" />
-            <circle cx="15" cy="15" r="1.6" />
-            <circle cx="5" cy="15" r="1.6" />
-            <path d="M7.6 8.2 5.2 6.2M12.4 8.3 14.7 6.9M12.2 12 13.9 13.8M7.8 12 6.2 13.8" />
+      <!-- Quick Tree Expansion Controls (Icon-Only) -->
+      <div class="tree-actions" role="group" aria-label="Map Depth Controls">
+        <button class="tool-icon-btn" id="btnExpandAll" title="Expand entire map (all layers)" aria-label="Expand all branches">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M10 7v6M7 10h6" stroke-linecap="round" />
           </svg>
         </button>
-        <button class="mode-btn" id="btnModeTree" role="tab" aria-selected="false" aria-label="Full Atlas Map" title="Full Atlas Map (pan and zoom the entire tree)">
-          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="4" cy="10" r="2" />
-            <circle cx="11" cy="5" r="2" />
-            <circle cx="11" cy="15" r="2" />
-            <circle cx="17" cy="5" r="1.5" />
-            <circle cx="17" cy="10" r="1.5" />
-            <circle cx="17" cy="15" r="1.5" />
-            <path d="M6 10h2c1 0 1-5 1-5M6 10h2c1 0 1 5 1 5M13 5h2.5M13 15h2.5M13 5c1 0 1 5 2.5 5" />
+        <button class="tool-icon-btn" id="btnCollapseAll" title="Compact overview (collapse deep branches)" aria-label="Collapse deep branches">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 10h6" stroke-linecap="round" />
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Search & Controls -->
+    <!-- Search, Progress & Theme -->
     <div class="topbar-right">
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -68,7 +59,7 @@
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="Search concepts, chapters..."
+          placeholder="Search concepts, Surahs..."
           autocomplete="off"
           aria-label="Search the Qur'an Atlas"
         />
@@ -77,11 +68,11 @@
 
       <div class="progress-pill" id="progressPill" title="Concepts explored so far">
         <span class="progress-dot"></span>
-        <span id="progressText">1 / 38 Explored</span>
+        <span id="progressText">1 / 85 Explored</span>
       </div>
 
-      <button class="icon-btn" id="btnTheme" title="Switch Theme (Midnight Lapis / Warm Parchment)" aria-label="Toggle Theme">
-        <svg id="themeIconSun" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7">
+      <button class="icon-btn" id="btnTheme" title="Switch Theme (Warm Parchment / Midnight Lapis)" aria-label="Toggle Theme">
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7">
           <circle cx="10" cy="10" r="3.5" />
           <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4" stroke-linecap="round" />
         </svg>
@@ -89,26 +80,26 @@
     </div>
   </header>
 
-  <!-- Breadcrumb Trail Bar -->
-  <nav class="breadcrumb-bar" aria-label="Exploration Path">
+  <!-- Submap Navigation & Breadcrumb Bar -->
+  <nav class="breadcrumb-bar" aria-label="Submap & Lineage Path">
     <div class="breadcrumb-inner" id="breadcrumbTrail"></div>
-    <div class="depth-badge" id="depthBadge">Layer 0 · Overview</div>
+    <div class="depth-badge" id="depthBadge">Master Atlas · Layer 0</div>
   </nav>
 
-  <!-- Main Workspace Split: Interactive Spatial Canvas + Reading Inspector -->
+  <!-- Main Workspace Split: Interactive Tree Map + Collapsible Reading Panel -->
   <main class="workspace">
-    <!-- Interactive Zoomable Canvas -->
-    <section class="canvas-stage" id="canvasStage" aria-label="Interactive Concept Map">
-      <!-- Floating Top-Left Step-Back Control -->
+    <!-- Interactive Zoomable Dependency Tree Canvas -->
+    <section class="canvas-stage" id="canvasStage" aria-label="Interactive Dependency Map">
+      <!-- Floating Top Controls -->
       <div class="canvas-top-controls">
-        <button class="step-back-btn hidden" id="btnStepBack" title="Zoom back out to parent concept (Esc)">
+        <button class="step-back-btn hidden" id="btnExitSubmap" title="Return to Master Atlas (Esc)">
           <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12.5 5 7.5 10l5 5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span>Zoom Out to <strong id="parentNameLabel">Parent</strong></span>
+          <span>Back to <strong id="exitSubmapLabel">Master Atlas</strong></span>
         </button>
         <div class="canvas-hint" id="canvasHint">
-          Scroll to zoom · Drag to pan · Click any orbiting question to dive inside
+          Scroll to zoom · Drag to pan · Click +/− to unfold · Double-click any branch to open its Submap
         </div>
       </div>
 
@@ -125,11 +116,11 @@
         <button class="zoom-btn" id="btnZoomIn" title="Zoom In (+)">+</button>
         <span class="zoom-level" id="zoomLevelLabel">100%</span>
         <button class="zoom-btn" id="btnZoomOut" title="Zoom Out (−)">−</button>
-        <button class="zoom-btn zoom-reset" id="btnZoomReset" title="Center & Reset View">⟲</button>
+        <button class="zoom-btn zoom-reset" id="btnZoomReset" title="Fit Current Map to Screen">⟲</button>
       </div>
 
-      <!-- Floating Expand Panel Button (shown when Inspector is collapsed) -->
-      <button class="expand-inspector-btn hidden" id="btnExpandInspector" title="Show concept details panel">
+      <!-- Floating Expand Panel Button (when Reading Panel is hidden) -->
+      <button class="expand-inspector-btn hidden" id="btnExpandInspector" title="Show concept reading panel">
         <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
           <rect x="3" y="4" width="14" height="12" rx="2" />
           <path d="M12 4v12" />
@@ -138,15 +129,18 @@
       </button>
     </section>
 
-    <!-- Illuminated Reading & Investigation Drawer (Collapsible) -->
+    <!-- Collapsible Illuminated Reading & Investigation Drawer -->
     <aside class="inspector" id="inspector" aria-label="Concept Reading Panel">
       <div class="inspector-scroll" id="inspectorScroll">
         <div class="inspector-header">
           <div class="inspector-meta-row">
-            <span class="inspector-badge" id="insBadge">Start Here</span>
+            <span class="inspector-badge" id="insBadge">Master Root</span>
             <div class="inspector-actions">
+              <button class="submap-action-btn hidden" id="btnOpenSubmapFromPanel" title="Isolate this topic as its own dedicated Submap">
+                <span>Open Submap ↗</span>
+              </button>
               <button class="bookmark-btn" id="btnBookmark" title="Bookmark this concept">
-                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
                   <path d="M5 3.5h10a1 1 0 0 1 1 1v12.2l-6-3.7-6 3.7V4.5a1 1 0 0 1 1-1Z" />
                 </svg>
                 <span id="bookmarkLabel">Save</span>
@@ -161,7 +155,7 @@
           </div>
           <div class="inspector-arabic" id="insArabic"></div>
           <h1 class="inspector-title" id="insTitle">The Qur'an</h1>
-          <p class="inspector-subtitle" id="insSubtitle">The Sacred Scripture of Islam</p>
+          <p class="inspector-subtitle" id="insSubtitle">Master Atlas of Islam's Sacred Scripture</p>
         </div>
 
         <!-- Driving Inquiry Question -->
@@ -181,10 +175,10 @@
           <p class="takeaway-text" id="insTakeaway"></p>
         </div>
 
-        <!-- Deeper Questions / Next Steps (Interactive Dive List) -->
+        <!-- What Unfolds From This (Direct Dependent Subtopics) -->
         <div class="deeper-section" id="deeperSection">
           <div class="section-heading">
-            <span>Go Deeper Inside</span>
+            <span>Unfolds Into (Click to Focus)</span>
             <span class="section-count" id="deeperCount">0</span>
           </div>
           <div class="deeper-list" id="deeperList"></div>
@@ -198,7 +192,7 @@
           <div class="refs-chips" id="insRefs"></div>
         </div>
 
-        <!-- Personal Study Notes (Saved in localStorage) -->
+        <!-- Personal Study Notes -->
         <div class="notes-section">
           <div class="section-heading">
             <span>Your Study Notes</span>
