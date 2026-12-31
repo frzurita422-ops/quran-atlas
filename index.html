@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="parchment">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Qur'an Atlas — Interactive Deep-Dive Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Geometric Pattern Layer -->
+  <div class="bg-lattice" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="brand" id="btnHome" title="Return to The Qur'an (Root)">
+        <svg class="brand-star" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="9" y="9" width="22" height="22" rx="2" />
+            <rect x="9" y="9" width="22" height="22" rx="2" transform="rotate(45 20 20)" />
+            <circle cx="20" cy="20" r="4.5" fill="currentColor" fill-opacity="0.22" />
+          </g>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">The Qur'an Atlas</span>
+          <span class="brand-sub">Interactive Deep-Dive Roadmap</span>
+        </div>
+      </button>
+
+      <!-- Mode Switcher -->
+      <div class="mode-switch" role="tablist" aria-label="Map View Mode">
+        <button class="mode-btn active" id="btnModeConstellation" role="tab" aria-selected="true" title="Zoom inside one concept at a time">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10" cy="10" r="3" />
+            <circle cx="4" cy="5" r="1.6" />
+            <circle cx="16" cy="6" r="1.6" />
+            <circle cx="15" cy="15" r="1.6" />
+            <circle cx="5" cy="15" r="1.6" />
+            <path d="M7.6 8.2 5.2 6.2M12.4 8.3 14.7 6.9M12.2 12 13.9 13.8M7.8 12 6.2 13.8" />
+          </svg>
+          <span>Dive-In View</span>
+        </button>
+        <button class="mode-btn" id="btnModeTree" role="tab" aria-selected="false" title="Pan and zoom the entire roadmap at once">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="4" cy="10" r="2" />
+            <circle cx="11" cy="5" r="2" />
+            <circle cx="11" cy="15" r="2" />
+            <circle cx="17" cy="5" r="1.5" />
+            <circle cx="17" cy="10" r="1.5" />
+            <circle cx="17" cy="15" r="1.5" />
+            <path d="M6 10h2c1 0 1-5 1-5M6 10h2c1 0 1 5 1 5M13 5h2.5M13 15h2.5M13 5c1 0 1 5 2.5 5" />
+          </svg>
+          <span>Full Atlas Map</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Controls -->
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="9" cy="9" r="6" />
+          <path d="m13.5 13.5 4 4" stroke-linecap="round" />
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search concepts, chapters..."
+          autocomplete="off"
+          aria-label="Search the Qur'an Atlas"
+        />
+        <div class="search-results hidden" id="searchResults" role="listbox"></div>
+      </div>
+
+      <div class="progress-pill" id="progressPill" title="Concepts explored so far">
+        <span class="progress-dot"></span>
+        <span id="progressText">1 / 38 Explored</span>
+      </div>
+
+      <button class="icon-btn" id="btnTheme" title="Switch Theme (Midnight Lapis / Warm Parchment)" aria-label="Toggle Theme">
+        <svg id="themeIconSun" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="10" cy="10" r="3.5" />
+          <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Trail Bar -->
+  <nav class="breadcrumb-bar" aria-label="Exploration Path">
+    <div class="breadcrumb-inner" id="breadcrumbTrail"></div>
+    <div class="depth-badge" id="depthBadge">Layer 0 · Overview</div>
+  </nav>
+
+  <!-- Main Workspace Split: Interactive Spatial Canvas + Reading Inspector -->
+  <main class="workspace">
+    <!-- Interactive Zoomable Canvas -->
+    <section class="canvas-stage" id="canvasStage" aria-label="Interactive Concept Map">
+      <!-- Floating Top-Left Step-Back Control -->
+      <div class="canvas-top-controls">
+        <button class="step-back-btn hidden" id="btnStepBack" title="Zoom back out to parent concept (Esc)">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12.5 5 7.5 10l5 5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Zoom Out to <strong id="parentNameLabel">Parent</strong></span>
+        </button>
+        <div class="canvas-hint" id="canvasHint">
+          Scroll to zoom · Drag to pan · Click any orbiting question to dive inside
+        </div>
+      </div>
+
+      <!-- Zoomable & Pannable Viewport -->
+      <div class="viewport" id="viewport">
+        <div class="world" id="world">
+          <svg class="connections-svg" id="connectionsSvg" aria-hidden="true"></svg>
+          <div class="nodes-layer" id="nodesLayer"></div>
+        </div>
+      </div>
+
+      <!-- Floating Bottom-Right Zoom Controls -->
+      <div class="zoom-controls" aria-label="Zoom Controls">
+        <button class="zoom-btn" id="btnZoomIn" title="Zoom In (+)">+</button>
+        <span class="zoom-level" id="zoomLevelLabel">100%</span>
+        <button class="zoom-btn" id="btnZoomOut" title="Zoom Out (−)">−</button>
+        <button class="zoom-btn zoom-reset" id="btnZoomReset" title="Center & Reset View">⟲</button>
+      </div>
+
+      <!-- Floating Expand Panel Button (shown when Inspector is collapsed) -->
+      <button class="expand-inspector-btn hidden" id="btnExpandInspector" title="Show concept details panel">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="4" width="14" height="12" rx="2" />
+          <path d="M12 4v12" />
+        </svg>
+        <span>Show Reading Panel</span>
+      </button>
+    </section>
+
+    <!-- Illuminated Reading & Investigation Drawer (Collapsible) -->
+    <aside class="inspector" id="inspector" aria-label="Concept Reading Panel">
+      <div class="inspector-scroll" id="inspectorScroll">
+        <div class="inspector-header">
+          <div class="inspector-meta-row">
+            <span class="inspector-badge" id="insBadge">Start Here</span>
+            <div class="inspector-actions">
+              <button class="bookmark-btn" id="btnBookmark" title="Bookmark this concept">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M5 3.5h10a1 1 0 0 1 1 1v12.2l-6-3.7-6 3.7V4.5a1 1 0 0 1 1-1Z" />
+                </svg>
+                <span id="bookmarkLabel">Save</span>
+              </button>
+              <button class="collapse-btn" id="btnCollapseInspector" title="Hide panel for map-only view" aria-label="Collapse reading panel">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 10h8M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Hide</span>
+              </button>
+            </div>
+          </div>
+          <div class="inspector-arabic" id="insArabic"></div>
+          <h1 class="inspector-title" id="insTitle">The Qur'an</h1>
+          <p class="inspector-subtitle" id="insSubtitle">The Sacred Scripture of Islam</p>
+        </div>
+
+        <!-- Driving Inquiry Question -->
+        <div class="question-card">
+          <div class="question-label">Guiding Question</div>
+          <p class="question-text" id="insQuestion"></p>
+        </div>
+
+        <!-- Core 1-Paragraph Explanation -->
+        <div class="explanation-block">
+          <p class="explanation-text" id="insSummary"></p>
+        </div>
+
+        <!-- Key Takeaway -->
+        <div class="takeaway-card">
+          <div class="takeaway-label">✦ Key Insight</div>
+          <p class="takeaway-text" id="insTakeaway"></p>
+        </div>
+
+        <!-- Deeper Questions / Next Steps (Interactive Dive List) -->
+        <div class="deeper-section" id="deeperSection">
+          <div class="section-heading">
+            <span>Go Deeper Inside</span>
+            <span class="section-count" id="deeperCount">0</span>
+          </div>
+          <div class="deeper-list" id="deeperList"></div>
+        </div>
+
+        <!-- References & Self-Study Keywords -->
+        <div class="refs-section">
+          <div class="section-heading">
+            <span>Investigate Further (Click to Copy)</span>
+          </div>
+          <div class="refs-chips" id="insRefs"></div>
+        </div>
+
+        <!-- Personal Study Notes (Saved in localStorage) -->
+        <div class="notes-section">
+          <div class="section-heading">
+            <span>Your Study Notes</span>
+            <span class="notes-status" id="notesStatus">Saved locally</span>
+          </div>
+          <textarea
+            id="studyNotes"
+            class="notes-input"
+            rows="3"
+            placeholder="Jot down your own questions, parallels, or discoveries about this concept..."
+          ></textarea>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
